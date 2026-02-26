@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home & Garden - StableDrop</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/category.css">
+    <link rel="stylesheet" href="css/filter-modal.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand" onclick="window.location.href='homepage.html'" style="cursor: pointer;">
+                <img src="Logo design for StableDrop.png" alt="StableDrop Logo" class="logo">
+                <h1 class="brand-name">StableDrop</h1>
+            </div>
+            <nav class="navbar-nav">
+                <button class="nav-btn buy-btn" onclick="window.location.href='homepage.html'">Home</button>
+                <button class="nav-btn buy-btn" onclick="window.location.href='buyhomepage.html'">Buy</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="category-header">
+            <h1>Home & Garden</h1>
+            <p>Everything you need to beautify your home and garden</p>
+        </div>
+
+        <div class="products-container">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="Gaming_Desk.avif" alt="LED Table Lamp" class="product-image">
+                </div>
+                <h2 class="product-title">LED Table Lamp</h2>
+                <p class="product-description">Modern design lamp<br>Energy efficient LED<br>Adjustable brightness</p>
+                <p class="product-cost"><span class="rupee-symbol">₹</span> 1,299</p>
+                <p class="product-delivery">Free Delivery Available</p>
+                <button class="buy-now-btn" onclick="window.location.href='buy.html'">Buy Now</button>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="Gaming_Desk.avif" alt="Plant Pot Set" class="product-image">
+                </div>
+                <h2 class="product-title">Premium Plant Pot Set</h2>
+                <p class="product-description">Set of 3 ceramic pots<br>Drainage holes included<br>Beautiful design</p>
+                <p class="product-cost"><span class="rupee-symbol">₹</span> 899</p>
+                <p class="product-delivery">Free Delivery Available</p>
+                <button class="buy-now-btn" onclick="window.location.href='buy.html'">Buy Now</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/shared.js"></script>
+    <script src="js/categoryFilters.js"></script>
+</body>
+</html>

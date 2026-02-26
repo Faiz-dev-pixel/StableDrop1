@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Syntax Test</title>
+</head>
+<body>
+    <h1>Testing categoryFilters.js</h1>
+    <pre id="output"></pre>
+
+    <script>
+    const output = document.getElementById('output');
+    output.textContent = 'Loading...\n';
+    </script>
+
+    <script src="js/categoryFilters.js" onerror="output.textContent += 'Script load error!\n'"></script>
+
+    <script>
+    try {
+        output.textContent += 'Script loaded successfully!\n\n';
+        output.textContent += 'categoryProducts defined: ' + (typeof categoryProducts !== 'undefined') + '\n';
+        
+        if (typeof categoryProducts !== 'undefined') {
+            output.textContent += 'categoryProducts keys: ' + Object.keys(categoryProducts).join(', ') + '\n\n';
+            
+            // Test electronics
+            output.textContent += 'Electronics check:\n';
+            output.textContent += '  - Exists: ' + ('electronics' in categoryProducts) + '\n';
+            output.textContent += '  - Products: ' + (categoryProducts.electronics?.products?.length || 0) + '\n';
+            output.textContent += '  - Questions: ' + (categoryProducts.electronics?.questions?.length || 0) + '\n\n';
+            
+            // Test normalization
+            output.textContent += 'normalizeCategoryName test:\n';
+            output.textContent += '  - "Electronics" -> "' + normalizeCategoryName('Electronics') + '"\n';
+            output.textContent += '  - "Home & Garden" -> "' + normalizeCategoryName('Home & Garden') + '"\n\n';
+            
+            // Test getCategoryProducts
+            output.textContent += 'getCategoryProducts test:\n';
+            const elecProds = getCategoryProducts('Electronics');
+            output.textContent += '  - getCategoryProducts("Electronics") count: ' + elecProds.length + '\n';
+        }
+    } catch(e) {
+        output.textContent += 'ERROR: ' + e.message + '\n' + e.stack;
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Demo Store - StableDrop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .setup-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .setup-button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .setup-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .setup-button:active {
+            transform: translateY(0);
+        }
+        
+        .secondary-button {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .secondary-button:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            min-height: 100px;
+            border: 1px solid #ddd;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #333;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-y: auto;
+            max-height: 250px;
+        }
+        
+        .status.success {
+            background: #e8f5e9;
+            border-color: #4caf50;
+            color: #2e7d32;
+        }
+        
+        .status.loading {
+            background: #fff3e0;
+            border-color: #ff9800;
+            color: #e65100;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 3px;
+            font-size: 14px;
+            color: #1565c0;
+        }
+        
+        .categories-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin: 10px 0;
+            font-size: 13px;
+        }
+        
+        .category-item {
+            background: white;
+            padding: 8px;
+            border-radius: 3px;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .category-item::before {
+            content: '✓';
+            color: #4caf50;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="setup-container">
+        <h1>🎉 Setup Demo Store</h1>
+        <p class="subtitle">Add all products to your demo store</p>
+        
+        <div class="info-box">
+            ℹ️ This will create a demo store with <strong>27 products</strong> across <strong>9 categories</strong> including watches!
+        </div>
+        
+        <div class="categories-list">
+            <div class="category-item">🕐 Watches (4)</div>
+            <div class="category-item">👞 Shoes (3)</div>
+            <div class="category-item">👔 Clothes (3)</div>
+            <div class="category-item">📚 Books (3)</div>
+            <div class="category-item">🔌 Electronics (3)</div>
+            <div class="category-item">🏠 Home & Garden (3)</div>
+            <div class="category-item">⚽ Sports (3)</div>
+            <div class="category-item">💄 Beauty (3)</div>
+            <div class="category-item">🎮 Toys & Games (3)</div>
+        </div>
+        
+        <button class="setup-button" onclick="setupStore()">
+            ✨ Setup Demo Store Now
+        </button>
+        
+        <button class="setup-button secondary-button" onclick="viewDashboard()">
+            📊 Go to Seller Dashboard
+        </button>
+        
+        <button class="setup-button secondary-button" onclick="viewBuy()">
+            🛍️ Go to Buy Page
+        </button>
+        
+        <div id="status" class="status" style="display:none;"></div>
+    </div>
+
+    <script src="js/categoryFilters.js"></script>
+    <script src="setup-demo-store.js"></script>
+    <script>
+        function log(message) {
+            const status = document.getElementById('status');
+            status.style.display = 'block';
+            status.textContent += message + '\n';
+            status.scrollTop = status.scrollHeight;
+        }
+        
+        function setupStore() {
+            const status = document.getElementById('status');
+            status.textContent = '';
+            status.classList.remove('success');
+            status.classList.add('loading');
+            status.style.display = 'block';
+            
+            log('🚀 Starting demo store setup...\n');
+            
+            try {
+                // Set user email
+                sessionStorage.setItem('userEmail', 'demo@stabledrop.com');
+                log('✓ User session created');
+                
+                // Create store data
+                const storeData = {
+                    storeName: 'Premium Demo Store',
+                    storeUrl: 'premium-demo-store',
+                    storeDescription: 'A comprehensive demo store showcasing all product categories',
+                    storeCategory: 'Multi-Category',
+                    ownerName: 'Demo Owner',
+                    ownerEmail: 'demo@stabledrop.com',
+                    ownerPhone: '+91 9999999999',
+                    country: 'India',
+                    state: 'Maharashtra',
+                    city: 'Mumbai',
+                    address: '123 Demo Street, Business District',
+                    zipcode: '400001',
+                    storeBio: 'Premium Demo Store with all categories'
+                };
+                
+                localStorage.setItem('storeData', JSON.stringify(storeData));
+                log('✓ Store created: ' + storeData.storeName);
+                
+                // Create products
+                const allProducts = {
+                    'demo@stabledrop.com': [
+                        // WATCHES (4)
+                        { id: 101, title: 'Classic Analog Watch', price: 2499, category: 'watches', image: 'watch-analog-casual.jpg', description: 'Elegant stainless steel watch' },
+                        { id: 102, title: 'Sports Digital Watch', price: 3999, category: 'watches', image: 'watch-sport-budget.jpg', description: 'Water-resistant digital' },
+                        { id: 103, title: 'Formal Business Watch', price: 12999, category: 'watches', image: 'watch-business-formal.jpg', description: 'Premium leather strap' },
+                        { id: 104, title: 'Smart Fitness Watch', price: 8999, category: 'watches', image: 'watch-fitness-tracker.jpg', description: 'Fitness tracking' },
+                        
+                        // SHOES (3)
+                        { id: 201, title: 'Classic Canvas Sneakers', price: 1999, category: 'shoes', image: 'shoes-canvas-casual.jpg', description: 'Comfortable casual' },
+                        { id: 202, title: 'Chelsea Boots', price: 5999, category: 'shoes', image: 'boots-chelsea.jpg', description: 'Formal ankle boots' },
+                        { id: 203, title: 'Running Sports Shoes', price: 2499, category: 'shoes', image: 'shoes-running-budget.jpg', description: 'Professional running' },
+                        
+                        // CLOTHES (3)
+                        { id: 301, title: 'Cotton T-Shirt', price: 599, category: 'clothes', image: 'tshirt-basic.jpg', description: 'Comfortable everyday' },
+                        { id: 302, title: 'Office Shirt', price: 1999, category: 'clothes', image: 'shirt-formal.jpg', description: 'Professional wear' },
+                        { id: 303, title: 'Gym T-Shirt', price: 1299, category: 'clothes', image: 'gym-equipment.jpg', description: 'Athletic wear' },
+                        
+                        // BOOKS (3)
+                        { id: 401, title: 'Adventure Novel', price: 299, category: 'books', image: 'product-item.jpg', description: 'Engaging story' },
+                        { id: 402, title: 'Business Guide', price: 599, category: 'books', image: 'product-item.jpg', description: 'Business insights' },
+                        { id: 403, title: 'Self Help Book', price: 449, category: 'books', image: 'product-item.jpg', description: 'Personal growth' },
+                        
+                        // ELECTRONICS (3)
+                        { id: 501, title: 'Wireless Headphones', price: 1999, category: 'electronics', image: 'product-item.jpg', description: 'Quality audio' },
+                        { id: 502, title: 'Fast Charger', price: 799, category: 'electronics', image: 'product-item.jpg', description: 'Quick charging' },
+                        { id: 503, title: 'Wireless Keyboard', price: 2999, category: 'electronics', image: 'product-item.jpg', description: 'Mechanical feel' },
+                        
+                        // HOME & GARDEN (3)
+                        { id: 601, title: 'Dining Chair', price: 2499, category: 'home-garden', image: 'product-item.jpg', description: 'Comfortable seating' },
+                        { id: 602, title: 'Wall Clock', price: 599, category: 'home-garden', image: 'product-item.jpg', description: 'Modern design' },
+                        { id: 603, title: 'Garden Shovel', price: 499, category: 'home-garden', image: 'product-item.jpg', description: 'Quality tool' },
+                        
+                        // SPORTS (3)
+                        { id: 701, title: 'Yoga Mat', price: 799, category: 'sports-outdoors', image: 'product-item.jpg', description: 'Exercise mat' },
+                        { id: 702, title: 'Bicycle Helmet', price: 1299, category: 'sports-outdoors', image: 'product-item.jpg', description: 'Safety gear' },
+                        { id: 703, title: 'Hiking Backpack', price: 3999, category: 'sports-outdoors', image: 'product-item.jpg', description: 'Travel pack' },
+                        
+                        // BEAUTY (3)
+                        { id: 801, title: 'Face Wash', price: 299, category: 'beauty-care', image: 'product-item.jpg', description: 'Gentle cleanser' },
+                        { id: 802, title: 'Shampoo', price: 199, category: 'beauty-care', image: 'product-item.jpg', description: 'Hair care' },
+                        { id: 803, title: 'Lipstick', price: 299, category: 'beauty-care', image: 'product-item.jpg', description: 'Color cosmetic' },
+                        
+                        // TOYS & GAMES (3)
+                        { id: 901, title: 'Puzzle Set', price: 399, category: 'toys-games', image: 'product-item.jpg', description: 'Brain teaser' },
+                        { id: 902, title: 'Action Figures', price: 599, category: 'toys-games', image: 'product-item.jpg', description: 'Character set' },
+                        { id: 903, title: 'Board Game', price: 799, category: 'toys-games', image: 'product-item.jpg', description: 'Family fun' }
+                    ]
+                };
+                
+                localStorage.setItem('sellerProducts', JSON.stringify(allProducts));
+                log('✓ Added 27 products across 9 categories');
+                log('\n✨ Categories:');
+                log('  🕐 Watches (4 products)');
+                log('  👞 Shoes (3 products)');
+                log('  👔 Clothes (3 products)');
+                log('  📚 Books (3 products)');
+                log('  🔌 Electronics (3 products)');
+                log('  🏠 Home & Garden (3 products)');
+                log('  ⚽ Sports & Outdoors (3 products)');
+                log('  💄 Beauty & Care (3 products)');
+                log('  🎮 Toys & Games (3 products)');
+                
+                status.classList.remove('loading');
+                status.classList.add('success');
+                log('\n✅ Setup Complete!');
+                log('\nYou can now:');
+                log('1. View products in all categories');
+                log('2. See your seller dashboard');
+                log('3. Buy products from your store');
+                
+                setTimeout(() => {
+                    alert('✅ Demo store setup complete!\n\nYou can now browse all categories and see products!');
+                }, 500);
+                
+            } catch (error) {
+                log('❌ Error: ' + error.message);
+                status.classList.add('success');
+                status.classList.remove('loading');
+            }
+        }
+        
+        function viewDashboard() {
+            setupStore();
+            setTimeout(() => {
+                window.location.href = 'seller-dashboard.html';
+            }, 1000);
+        }
+        
+        function viewBuy() {
+            setupStore();
+            setTimeout(() => {
+                window.location.href = 'buyhomepage.html';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

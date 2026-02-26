@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Electronics Test - Direct Load</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/category.css">
+    <link rel="stylesheet" href="css/filter-modal.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1 class="brand-name">Test</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="category-header">
+            <h1>Electronics</h1>
+            <p>Testing product display</p>
+        </div>
+
+        <div class="products-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; padding: 20px;">
+        </div>
+    </main>
+
+    <script>
+        console.log('Starting test...');
+    </script>
+    
+    <script src="js/categoryFilters.js"></script>
+    
+    <script>
+        console.log('categoryFilters.js loaded');
+        console.log('categoryProducts type:', typeof categoryProducts);
+        console.log('getCategoryProducts type:', typeof getCategoryProducts);
+        console.log('normalizeCategoryName type:', typeof normalizeCategoryName);
+        
+        if (typeof categoryProducts !== 'undefined') {
+            console.log('categoryProducts keys:', Object.keys(categoryProducts));
+            console.log('Electronics products:', categoryProducts.electronics?.products?.length || 0);
+        }
+    </script>
+</body>
+</html>

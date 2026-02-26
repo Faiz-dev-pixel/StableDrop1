@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Your Store - StableDrop</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="store.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand" onclick="window.location.href='homepage.html'" style="cursor: pointer;">
+                <img src="Logo design for StableDrop.png" alt="StableDrop Logo" class="logo">
+                <h1 class="brand-name">StableDrop</h1>
+            </div>
+            <nav class="navbar-nav">
+                <button class="nav-btn profile-btn" onclick="window.location.href='homepage.html'">Back to Home</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="store-setup-container">
+            <!-- Progress Bar -->
+            <div class="progress-section">
+                <h2>Create Your E-Commerce Store</h2>
+                <p class="subtitle">Set up your professional online store in minutes</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="step-counter"><span id="currentStep">1</span> of 6</p>
+            </div>
+
+            <!-- Store Setup Form -->
+            <form id="storeSetupForm" onsubmit="handleStoreSubmit(event)">
+                
+                <!-- Step 1: Basic Store Information -->
+                <div class="form-step active" id="step1">
+                    <h3>Basic Store Information</h3>
+                    
+                    <div class="form-group">
+                        <label for="storeName">Store Name *</label>
+                        <input 
+                            type="text" 
+                            id="storeName" 
+                            name="storeName" 
+                            placeholder="Enter your store name"
+                            required
+                        >
+                        <small class="help-text">This is how customers will see your store</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="storeUrl">Store URL (Domain) *</label>
+                        <div class="url-input-group">
+                            <span class="url-prefix">stabledrop.com/stores/</span>
+                            <input 
+                                type="text" 
+                                id="storeUrl" 
+                                name="storeUrl" 
+                                placeholder="yourstore"
+                                required
+                            >
+                        </div>
+                        <small class="help-text">Unique identifier for your store (lowercase letters and numbers only)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="storeDescription">Store Description *</label>
+                        <textarea 
+                            id="storeDescription" 
+                            name="storeDescription" 
+                            placeholder="Describe your store and what you sell"
+                            rows="4"
+                            maxlength="500"
+                            required
+                        ></textarea>
+                        <small class="help-text"><span id="charCount">0</span>/500 characters</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="storeCategory">Store Category *</label>
+                        <select id="storeCategory" name="storeCategory" required>
+                            <option value="">Select a category</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="fashion">Fashion & Apparel</option>
+                            <option value="home">Home & Garden</option>
+                            <option value="books">Books & Media</option>
+                            <option value="sports">Sports & Outdoors</option>
+                            <option value="beauty">Beauty & Personal Care</option>
+                            <option value="toys">Toys & Games</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 2: Owner Information -->
+                <div class="form-step" id="step2">
+                    <h3>Owner Information</h3>
+                    
+                    <div class="form-group">
+                        <label for="ownerName">Owner/Business Name *</label>
+                        <input 
+                            type="text" 
+                            id="ownerName" 
+                            name="ownerName" 
+                            placeholder="Your full name or business name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessType">Business Type *</label>
+                        <select id="businessType" name="businessType" required>
+                            <option value="">Select business type</option>
+                            <option value="individual">Individual/Sole Proprietor</option>
+                            <option value="partnership">Partnership</option>
+                            <option value="llc">Limited Liability Company (LLC)</option>
+                            <option value="corporation">Corporation</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taxId">Tax ID / GST Number (Optional)</label>
+                        <input 
+                            type="text" 
+                            id="taxId" 
+                            name="taxId" 
+                            placeholder="GSTIN or Tax ID if applicable"
+                        >
+                        <small class="help-text">Leave blank if not applicable</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ownerEmail">Email Address *</label>
+                        <input 
+                            type="email" 
+                            id="ownerEmail" 
+                            name="ownerEmail" 
+                            placeholder="your@email.com"
+                            required
+                        >
+                        <small class="help-text">We'll use this for important notifications</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ownerPhone">Phone Number *</label>
+                        <input 
+                            type="tel" 
+                            id="ownerPhone" 
+                            name="ownerPhone" 
+                            placeholder="+91 XXXXXXXXXX"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <!-- Step 3: Store Location -->
+                <div class="form-step" id="step3">
+                    <h3>Store Location</h3>
+                    
+                    <div class="form-group">
+                        <label for="country">Country *</label>
+                        <select id="country" name="country" required>
+                            <option value="">Select country</option>
+                            <option value="india">India</option>
+                            <option value="usa">United States</option>
+                            <option value="uk">United Kingdom</option>
+                            <option value="canada">Canada</option>
+                            <option value="australia">Australia</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="state">State/Province *</label>
+                        <input 
+                            type="text" 
+                            id="state" 
+                            name="state" 
+                            placeholder="Enter your state/province"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City *</label>
+                        <input 
+                            type="text" 
+                            id="city" 
+                            name="city" 
+                            placeholder="Enter your city"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address *</label>
+                        <input 
+                            type="text" 
+                            id="address" 
+                            name="address" 
+                            placeholder="Street address"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="zipcode">Postal/Zip Code *</label>
+                        <input 
+                            type="text" 
+                            id="zipcode" 
+                            name="zipcode" 
+                            placeholder="Enter postal code"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <!-- Step 4: Store Branding -->
+                <div class="form-step" id="step4">
+                    <h3>Store Branding</h3>
+                    
+                    <div class="form-group">
+                        <label for="storeLogo">Store Logo</label>
+                        <input 
+                            type="file" 
+                            id="storeLogo" 
+                            name="storeLogo" 
+                            accept="image/*"
+                        >
+                        <small class="help-text">PNG or JPG format, recommended size 500x500px</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="primaryColor">Primary Brand Color</label>
+                        <input 
+                            type="color" 
+                            id="primaryColor" 
+                            name="primaryColor" 
+                            value="#667eea"
+                        >
+                        <small class="help-text">The main color for your store branding</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="secondaryColor">Secondary Brand Color</label>
+                        <input 
+                            type="color" 
+                            id="secondaryColor" 
+                            name="secondaryColor" 
+                            value="#764ba2"
+                        >
+                        <small class="help-text">Accent color for your store</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="storeBio">Store Bio/About *</label>
+                        <textarea 
+                            id="storeBio" 
+                            name="storeBio" 
+                            placeholder="Tell customers about your brand and mission"
+                            rows="4"
+                            maxlength="1000"
+                            required
+                        ></textarea>
+                        <small class="help-text"><span id="bioCharCount">0</span>/1000 characters</small>
+                    </div>
+                </div>
+
+                <!-- Step 5: Shipping & Returns -->
+                <div class="form-step" id="step5">
+                    <h3>Shipping & Returns Policy</h3>
+                    
+                    <div class="form-group">
+                        <label for="shippingPolicy">Shipping Policy *</label>
+                        <textarea 
+                            id="shippingPolicy" 
+                            name="shippingPolicy" 
+                            placeholder="Describe your shipping methods, delivery times, and shipping costs"
+                            rows="4"
+                            maxlength="1000"
+                            required
+                        ></textarea>
+                        <small class="help-text"><span id="shipCharCount">0</span>/1000 characters</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="returnsPolicy">Returns & Refund Policy *</label>
+                        <textarea 
+                            id="returnsPolicy" 
+                            name="returnsPolicy" 
+                            placeholder="Describe your return window, refund process, and conditions"
+                            rows="4"
+                            maxlength="1000"
+                            required
+                        ></textarea>
+                        <small class="help-text"><span id="returnCharCount">0</span>/1000 characters</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paymentMethods">Accepted Payment Methods *</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox">
+                                <input type="checkbox" name="paymentMethods" value="crypto" checked>
+                                <span>Stablecoins (USDC, USDT)</span>
+                            </label>
+                            
+                            <label class="checkbox">
+                                <input type="checkbox" name="paymentMethods" value="card">
+                                <span>Credit/Debit Card</span>
+                            </label>
+                            <label class="checkbox">
+                                <input type="checkbox" name="paymentMethods" value="bank">
+                                <span>Bank Transfer</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 6: Review & Confirm -->
+                <div class="form-step" id="step6">
+                    <h3>Review & Confirm</h3>
+                    
+                    <div class="review-section">
+                        <h4>Store Summary</h4>
+                        <div class="review-item">
+                            <span class="label">Store Name:</span>
+                            <span class="value" id="reviewStoreName">-</span>
+                        </div>
+                        <div class="review-item">
+                            <span class="label">Store URL:</span>
+                            <span class="value" id="reviewStoreUrl">-</span>
+                        </div>
+                        <div class="review-item">
+                            <span class="label">Owner Name:</span>
+                            <span class="value" id="reviewOwnerName">-</span>
+                        </div>
+                        <div class="review-item">
+                            <span class="label">Email:</span>
+                            <span class="value" id="reviewEmail">-</span>
+                        </div>
+                        <div class="review-item">
+                            <span class="label">Category:</span>
+                            <span class="value" id="reviewCategory">-</span>
+                        </div>
+                        <div class="review-item">
+                            <span class="label">Location:</span>
+                            <span class="value" id="reviewLocation">-</span>
+                        </div>
+                    </div>
+
+                    <div class="terms-agreement">
+                        <label class="checkbox">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <span>I agree to the StableDrop Terms of Service and acknowledge that I have reviewed the store setup requirements</span>
+                        </label>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>✓ Ready to Go!</strong> Once you submit, your store will be created and you'll receive a confirmation email with next steps.
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="button-group">
+                    <button type="button" class="btn-secondary" id="prevBtn" onclick="previousStep()" style="display: none;">
+                        ← Previous
+                    </button>
+                    <button type="button" class="btn-primary" id="nextBtn" onclick="nextStep()">
+                        Next →
+                    </button>
+                    <button type="submit" class="btn-success" id="submitBtn" style="display: none;">
+                        Create Store
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/shared.js"></script>
+    <script src="store.js"></script>
+</body>
+</html>

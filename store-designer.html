@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Designer - StableDrop</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="store-designer.css">
+</head>
+<body>
+    <!-- Top Navbar -->
+    <header class="designer-navbar">
+        <div class="navbar-left">
+            <div class="navbar-brand" onclick="goHome()" style="cursor: pointer;" title="Back to Home">
+                <img src="Logo design for StableDrop.png" alt="StableDrop Logo" class="logo">
+                <span class="brand-name">StableDrop</span>
+            </div>
+            <div class="store-info">
+                <span class="store-label">Store:</span>
+                <span class="store-name" id="storeName">Your Store</span>
+            </div>
+        </div>
+
+        <div class="navbar-center">
+            <div class="edit-mode-indicator">
+                <span class="mode-dot"></span>
+                <span class="mode-text">Edit Mode</span>
+            </div>
+        </div>
+
+        <div class="navbar-right">
+            <div class="undo-redo">
+                <button class="nav-icon-btn" onclick="undoAction()" title="Undo (Ctrl+Z)">↶</button>
+                <button class="nav-icon-btn" onclick="redoAction()" title="Redo (Ctrl+Y)">↷</button>
+            </div>
+            <div class="nav-divider"></div>
+            <button class="nav-btn primary" onclick="saveDesign()">💾 Save</button>
+            <button class="nav-btn" onclick="previewStore()">👁️ Preview</button>
+            <button class="nav-btn" onclick="publishStore()">🚀 Publish</button>
+            <button class="nav-btn danger" onclick="exitDesigner()">✕ Exit</button>
+        </div>
+    </header>
+
+    <div class="designer-main">
+        <!-- Left Sidebar - Components Library -->
+        <aside class="components-panel">
+            <div class="panel-header">
+                <h3>🎨 Components</h3>
+                <input type="text" id="componentSearch" placeholder="Search..." class="search-input">
+            </div>
+
+            <div class="tabs-container">
+                <button class="tab-btn active" onclick="switchTab('layout')">Layout</button>
+                <button class="tab-btn" onclick="switchTab('content')">Content</button>
+                <button class="tab-btn" onclick="switchTab('products')">Products</button>
+                <button class="tab-btn" onclick="switchTab('media')">Media</button>
+                <button class="tab-btn" onclick="switchTab('cta')">CTA</button>
+            </div>
+
+            <div class="components-list" id="componentsList">
+                <!-- Layout Components -->
+                <div class="component-category active" data-tab="layout">
+                    <div class="component-item" draggable="true" data-type="hero">
+                        <div class="component-preview" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px; text-align: center; border-radius: 4px;">
+                            <div style="font-weight: bold; font-size: 12px;">Hero Section</div>
+                        </div>
+                        <span class="component-name">Hero Section</span>
+                        <span class="component-desc">Full-width hero banner</span>
+                    </div>
+
+                    <div class="component-item" draggable="true" data-type="banner">
+                        <div class="component-preview" style="background: #764ba2; color: white; padding: 15px; text-align: center; border-radius: 4px; font-size: 11px;">
+                            📢 Announcement Banner
+                        </div>
+                        <span class="component-name">Banner</span>
+                        <span class="component-desc">Promotional banner</span>
+                    </div>
+
+                    <div class="component-item" draggable="true" data-type="container">
+                        <div class="component-preview" style="background: #f0f0f0; border: 2px dashed #999; padding: 20px; text-align: center; border-radius: 4px; font-size: 10px;">
+                            📦 Container
+                        </div>
+                        <span class="component-name">Container</span>
+                        <span class="component-desc">Content wrapper</span>
+                    </div>
+
+                    <div class="component-item" draggable="true" data-type="row">
+                        <div class="component-preview" style="background: #f0f0f0; border: 1px solid #999; padding: 10px; text-align: center; border-radius: 4px;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px;">
+                                <div style="background: #ddd; height: 20px;"></div>
+                                <div style="background: #ddd; height: 20px;"></div>
+                            </div>
+                        </div>
+                        <span class="component-name">Row (2 Columns)</span>
+                        <span class="component-desc">Two column layout</span>
+                    </div>
+                </div>
+
+                <!-- Content Components -->
+                <div class="component-category" data-tab="content">
+                    <div class="component-item" draggable="true" data-type="heading">
+                        <div class="component-preview" style="background: #f7fafc; padding: 10px; border-radius: 4px; font-weight: bold; font-size: 12px; border-left: 3px solid #667eea;">
+                            Heading
+                        </div>
+                        <span class="component-name">Heading</span>
+                        <span class="component-desc">Title or heading text</span>
+                    </div>
+
+                    <div class="component-item" draggable="true" data-type="text">
+                        <div class="component-preview" style="background: #f7fafc; padding: 8px; border-radius: 4px; font-size: 10px; line-height: 1.3; border-left: 3px solid #667eea;">
+                            Paragraph text content here...
+                        </div>
+                        <span class="component-name">Text Block</span>
+                        <span class="component-desc">Paragraph content</span>
+                    </div>
+
+                    <div class="component-item" draggable="true" data-type="testimonial">
+                        <div class="component-preview" style="background: #fff3cd; padding: 10px; border-radius: 4px; border-left: 3px solid #ffc107; font-size: 9px;">
+                            ⭐⭐⭐⭐⭐ Customer quote...
+                        </div>
+                        <span class="component-name">Testimonial</span>
+                        <span class="component-desc">Customer review</span>
+                    </div>
+
+                    <div class="component-item" draggable="true" data-type="feature">
+                        <div class="component-preview" style="background: #e7f3ff; padding: 10px; border-radius: 4px; text-align: center; font-size: 10px;">
+                            ✓ Feature highlight
+                        </div>
+                        <span class="component-name">Feature</span>
+                        <span class="component-desc">Feature highlight</span>
+                    </div>
+                </div>
+
+                <!-- Products Components -->
+                <div class="component-category" data-tab="products">
+                    <div class="component-item" draggable="true" data-type="product-grid">
+                        <div class="component-preview" style="background: #f7fafc; padding: 10px; border-radius: 4px;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px;">
+                                <div style="background: #ddd; height: 30px;"></div>
+                                <div style="background: #ddd; height: 30px;"></div>
+                                <div style="background: #ddd; height: 30px;"></div>
+                                <div style="background: #ddd; height: 30px;"></div>
+                            </div>
+                        </div>
+                        <span class="component-name">Product Grid</span>
+                        <span class="component-desc">Multiple products</span>
+                    </div>
+
+                    <div class="component-item" draggable="true" data-type="featured-products">
+                        <div class="component-preview" style="background: #f7fafc; padding: 10px; border-radius: 4px;">
+                            <div style="background: #ffc107; height: 8px; border-radius: 4px; margin-bottom: 5px;"></div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3px;">
+                                <div style="background: #ddd; height: 25px;"></div>
+                                <div style="background: #ddd; height: 25px;"></div>
+                                <div style="background: #ddd; height: 25px;"></div>
+                            </div>
+                        </div>
+                        <span class="component-name">Featured Products</span>
+                        <span class="component-desc">Best sellers</span>
+                    </div>
+
+                    <div class="component-item" draggable="true" data-type="product-carousel">
+                        <div class="component-preview" style="background: #f7fafc; padding: 10px; border-radius: 4px; text-align: center;">
+                            <div style="background: #ddd; height: 40px; border-radius: 4px; margin-bottom: 5px;"></div>
+                            <div style="display: flex; gap: 3px; justify-content: center;">
+                                <div style="width: 6px; height: 6px; background: #667eea; border-radius: 50%;"></div>
+                                <div style="width: 6px; height: 6px; background: #ccc; border-radius: 50%;"></div>
+                            </div>
+                        </div>
+                        <span class="component-name">Product Carousel</span>
+                        <span class="component-desc">Sliding products</span>
+                    </div>
+                </div>
+
+                <!-- Media Components -->
+                <div class="component-category" data-tab="media">
+                    <div class="component-item" draggable="true" data-type="image">
+                        <div class="component-preview" style="background: #f0f0f0; padding: 15px; border-radius: 4px; text-align: center; border: 2px dashed #999;">
+                            🖼️ Image
+                        </div>
+                        <span class="component-name">Image</span>
+                        <span class="component-desc">Single image</span>
+                    </div>
+
+                    <div class="component-item" draggable="true" data-type="gallery">
+                        <div class="component-preview" style="background: #f0f0f0; padding: 8px; border-radius: 4px;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px;">
+                                <div style="background: #ddd; height: 25px;"></div>
+                                <div style="background: #ddd; height: 25px;"></div>
+                                <div style="background: #ddd; height: 25px;"></div>
+                                <div style="background: #ddd; height: 25px;"></div>
+                            </div>
+                        </div>
+                        <span class="component-name">Gallery</span>
+                        <span class="component-desc">Image gallery</span>
+                    </div>
+
+                    <div class="component-item" draggable="true" data-type="video">
+                        <div class="component-preview" style="background: #000; padding: 15px; border-radius: 4px; text-align: center; color: white;">
+                            ▶️ Video
+                        </div>
+                        <span class="component-name">Video</span>
+                        <span class="component-desc">Embedded video</span>
+                    </div>
+                </div>
+
+                <!-- CTA Components -->
+                <div class="component-category" data-tab="cta">
+                    <div class="component-item" draggable="true" data-type="button">
+                        <div class="component-preview" style="background: #667eea; color: white; padding: 10px; text-align: center; border-radius: 4px; font-weight: bold; font-size: 11px;">
+                            Click Me
+                        </div>
+                        <span class="component-name">Button</span>
+                        <span class="component-desc">Call-to-action button</span>
+                    </div>
+
+                    <div class="component-item" draggable="true" data-type="cta-section">
+                        <div class="component-preview" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 12px; text-align: center; border-radius: 4px; font-size: 10px;">
+                            📣 Special Offer
+                        </div>
+                        <span class="component-name">CTA Section</span>
+                        <span class="component-desc">Full CTA area</span>
+                    </div>
+
+                    <div class="component-item" draggable="true" data-type="form">
+                        <div class="component-preview" style="background: #f7fafc; padding: 8px; border-radius: 4px; border: 1px solid #667eea;">
+                            <input type="text" placeholder="Email" style="width: 100%; padding: 4px; border: none; border-bottom: 1px solid #ddd; font-size: 9px; background: transparent;">
+                        </div>
+                        <span class="component-name">Form</span>
+                        <span class="component-desc">Contact/email form</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center - Canvas Area -->
+        <main class="canvas-wrapper">
+            <div class="canvas-toolbar">
+                <div class="canvas-tools">
+                    <button class="tool-btn" onclick="toggleGrid()" title="Toggle Grid">📐</button>
+                    <button class="tool-btn" onclick="toggleRulers()" title="Toggle Rulers">📏</button>
+                    <div class="zoom-controls">
+                        <button class="tool-btn" onclick="zoomOut()" title="Zoom Out">−</button>
+                        <input type="range" id="zoomSlider" min="50" max="200" value="100" onchange="setZoom(this.value)" class="zoom-slider">
+                        <span id="zoomLevel" class="zoom-label">100%</span>
+                        <button class="tool-btn" onclick="zoomIn()" title="Zoom In">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-container" id="canvasContainer">
+                <div class="canvas" id="canvas">
+                    <!-- Components will be added here -->
+                </div>
+                <div class="canvas-empty-state" id="emptyState">
+                    <div class="empty-message">
+                        <span class="empty-icon">👈</span>
+                        <h3>Start Designing Your Store</h3>
+                        <p>Drag components from the left panel to create your store layout</p>
+                        <p class="empty-hint">You can also use keyboard shortcuts: Ctrl+Z (undo), Ctrl+Y (redo)</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar - Properties & Settings -->
+        <aside class="properties-panel">
+            <div class="panel-header">
+                <h3>⚙️ Properties</h3>
+                <button class="panel-close-btn" onclick="togglePropertiesPanel()">✕</button>
+            </div>
+
+            <div class="properties-tabs">
+                <button class="prop-tab active" onclick="switchPropTab('design')">Design</button>
+                <button class="prop-tab" onclick="switchPropTab('content')">Content</button>
+                <button class="prop-tab" onclick="switchPropTab('advanced')">Advanced</button>
+            </div>
+
+            <div class="properties-content" id="propertiesContent">
+                <div class="empty-properties">
+                    <p>Select a component to edit</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="editModalTitle">Edit Component</h3>
+                <button class="close-btn" onclick="closeEditModal()">✕</button>
+            </div>
+            <div class="modal-body" id="editModalBody">
+                <!-- Dynamic form -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+                <button class="btn-primary" onclick="saveComponentChanges()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div class="modal" id="previewModal">
+        <div class="modal-content modal-fullscreen">
+            <div class="modal-header">
+                <h3>Store Preview</h3>
+                <div class="preview-controls">
+                    <button class="preview-device-btn active" onclick="setPreviewDevice('desktop')" title="Desktop">🖥️</button>
+                    <button class="preview-device-btn" onclick="setPreviewDevice('tablet')" title="Tablet">📱</button>
+                    <button class="preview-device-btn" onclick="setPreviewDevice('mobile')" title="Mobile">📱</button>
+                </div>
+                <button class="close-btn" onclick="closePreviewModal()">✕</button>
+            </div>
+            <div class="modal-body preview-content" id="previewContent">
+                <!-- Store preview -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="notification-container" id="notifications"></div>
+
+    <script src="js/shared.js"></script>
+    <script src="store-designer.js"></script>
+</body>
+</html>

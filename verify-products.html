@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Load Verification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        h1 {
+            color: #667eea;
+        }
+        .category-test {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: #fafafa;
+        }
+        .category-name {
+            font-weight: bold;
+            font-size: 18px;
+            color: #667eea;
+        }
+        .product-count {
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Product Data Verification</h1>
+        <p>This page verifies if products are correctly loaded in categoryFilters.js</p>
+        
+        <div id="results"></div>
+    </div>
+
+    <script src="js/categoryFilters.js"></script>
+    <script>
+        const categories = [
+            { name: 'watches', display: 'Watches' },
+            { name: 'shoes', display: 'Shoes' },
+            { name: 'clothes', display: 'Clothes' },
+            { name: 'books', display: 'Books' },
+            { name: 'electronics', display: 'Electronics' },
+            { name: 'home-garden', display: 'Home & Garden' },
+            { name: 'sports-outdoors', display: 'Sports & Outdoors' },
+            { name: 'beauty-care', display: 'Beauty & Personal Care' },
+            { name: 'toys-games', display: 'Toys & Games' }
+        ];
+
+        const resultsDiv = document.getElementById('results');
+
+        console.log('categoryProducts type:', typeof categoryProducts);
+        console.log('categoryProducts keys:', Object.keys(categoryProducts));
+
+        categories.forEach(cat => {
+            const categoryData = categoryProducts[cat.name];
+            const productCount = categoryData?.products?.length || 0;
+            const questionCount = categoryData?.questions?.length || 0;
+
+            const testDiv = document.createElement('div');
+            testDiv.className = 'category-test';
+
+            const nameDiv = document.createElement('div');
+            nameDiv.className = 'category-name';
+            nameDiv.textContent = cat.display;
+
+            const countDiv = document.createElement('div');
+            countDiv.className = 'product-count';
+            countDiv.innerHTML = `
+                <span class="${productCount > 0 ? 'success' : 'error'}">
+                    ${productCount > 0 ? '✓' : '✗'} Products: ${productCount}
+                </span>
+                <br>
+                <span class="${questionCount > 0 ? 'success' : 'error'}">
+                    ${questionCount > 0 ? '✓' : '✗'} Questions: ${questionCount}
+                </span>
+            `;
+
+            if (productCount > 0) {
+                const sampleDiv = document.createElement('div');
+                sampleDiv.style.marginTop = '10px';
+                sampleDiv.style.fontSize = '12px';
+                sampleDiv.innerHTML = `<strong>Sample Products:</strong><br>`;
+                categoryData.products.slice(0, 3).forEach(p => {
+                    sampleDiv.innerHTML += `• ${p.title} (₹${p.price})<br>`;
+                });
+                countDiv.appendChild(sampleDiv);
+            }
+
+            testDiv.appendChild(nameDiv);
+            testDiv.appendChild(countDiv);
+            resultsDiv.appendChild(testDiv);
+
+            console.log(`${cat.display}: ${productCount} products, ${questionCount} questions`);
+        });
+
+        // Overall summary
+        const totalProducts = categories.reduce((sum, cat) => {
+            return sum + (categoryProducts[cat.name]?.products?.length || 0);
+        }, 0);
+
+        const summaryDiv = document.createElement('div');
+        summaryDiv.style.marginTop = '20px';
+        summaryDiv.style.padding = '15px';
+        summaryDiv.style.backgroundColor = '#e8f5e9';
+        summaryDiv.style.borderRadius = '5px';
+        summaryDiv.style.fontWeight = 'bold';
+        summaryDiv.innerHTML = `<span class="success">✓ Total Products: ${totalProducts}</span>`;
+        resultsDiv.appendChild(summaryDiv);
+
+        console.log(`Total products: ${totalProducts}`);
+    </script>
+</body>
+</html>

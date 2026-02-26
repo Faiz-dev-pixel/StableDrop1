@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StableDrop - User Profile</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<header class="navbar">
+    <div class="navbar-container">
+        <!-- Logo and Brand -->
+        <div class="navbar-brand">
+            <img src="Logo design for StableDrop.png" alt="StableDrop Logo" class="logo">
+            <h1 class="brand-name">StableDrop</h1>
+        </div>
+        
+        <!-- Navigation Buttons -->
+        <nav class="navbar-nav">
+            <button class="nav-btn buy-btn" onclick="window.location.href='homepage.html'">Home</button>
+             <button class="nav-btn profile-btn" onclick="window.location.href='profile.html'">Profile</button>
+            <button class="nav-btn sell-btn" onclick="handleLogout()">Log Out</button>
+            
+        </nav>
+    </div>
+</header>
+<body>
+    <main class="main-content">
+        <h1 class="section-heading">User Profile</h1>
+        
+        <!-- Login Modal -->
+        <div id="loginModal" class="login-modal">
+            <div class="login-container">
+                <h2>Login to Your Account</h2>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" class="form-input" required>
+                    </div>
+                    <button type="submit" class="login-btn">Sign In</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="profile-container">
+            <!-- Profile Card (Full View) -->
+            <div class="profile-card" id="profileCard" style="display: none;">
+                <div class="profile-header">
+                    <button class="profile-btn-upload" onclick="openImageUpload()">
+                        <img id="profileImage" src="profile general.jpg" alt="Profile Picture" class="profile-image">
+                    </button>
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;" onchange="changeProfileImage(event)">
+                </div>
+
+                <div class="profile-form">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Enter your email" class="form-input" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Enter your phone number" class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bio">Bio</label>
+                        <textarea id="bio" placeholder="Tell us about yourself" class="form-input" rows="4"></textarea>
+                    </div>
+
+                    <button class="save-btn" onclick="saveProfile()">Save Profile</button>
+                </div>
+            </div>
+
+            <!-- Minimized Profile View -->
+            <div class="profile-minimized" id="profileMinimized" style="display: none;">
+                <div class="profile-mini-header">
+                    <img id="profileImageMini" src="profile general.jpg" alt="Profile" class="profile-image-mini">
+                    <div class="profile-mini-info">
+                        <h3 id="miniFullName">Your Name</h3>
+                        <p id="miniEmail">your@email.com</p>
+                        <button class="edit-profile-btn" onclick="toggleProfileForm()">Edit Profile</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Options Container -->
+            <div class="options-container" id="optionsContainer" style="display: none;">
+                <div class="options-tabs">
+                    <button class="option-tab active" onclick="showOption('wallet')">Wallet</button>
+                    <button class="option-tab" onclick="showOption('transactions')">Transactions</button>
+                    <button class="option-tab" onclick="showOption('settings')">Settings</button>
+                    <button class="option-tab" id="sellerTabBtn" onclick="goToSellerDashboard()" style="display: none; background: linear-gradient(135deg, #667eea, #764ba2); color: white;">📊 Seller Dashboard</button>
+                </div>
+
+                <!-- Wallet Section -->
+                <div class="option-content" id="walletOption">
+                    <div class="wallet-card">
+                        <h3>Your Wallet</h3>
+                        <div class="wallet-balance">
+                            <img src="Stable Coin.png" alt="Stable Coin" style="width: 30px; height: 30px;">
+                            <span id="walletBalance">0</span>
+                        </div>
+                        <p class="wallet-label">Available Balance</p>
+                        <button class="add-funds-btn" onclick="addFunds()">Add Funds</button>
+                    </div>
+                </div>
+
+                <!-- Transactions Section -->
+                <div class="option-content" id="transactionsOption" style="display: none;">
+                    <div class="transactions-card">
+                        <h3>Transaction History</h3>
+                        <div id="transactionsList" class="transactions-list">
+                            <p class="no-transactions">No transactions yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Section -->
+                <div class="option-content" id="settingsOption" style="display: none;">
+                    <div class="settings-card">
+                        <h3>Account Settings</h3>
+                        <div class="settings-item">
+                            <label>
+                                <input type="checkbox" id="notifications" checked>
+                                Enable Notifications
+                            </label>
+                        </div>
+                        <div class="settings-item">
+                            <label>
+                                <input type="checkbox" id="emailUpdates" checked>
+                                Email Updates
+                            </label>
+                        </div>
+                        <button class="logout-btn" onclick="logoutUser()">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/shared.js"></script>
+    <script src="profile.js"></script>
+    <script>
+        // Check login status on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+        });
+
+        function checkLoginStatus() {
+            const isLoggedIn = localStorage.getItem('userLoggedIn');
+            const loginModal = document.getElementById('loginModal');
+            const profileCard = document.getElementById('profileCard');
+            const optionsContainer = document.getElementById('optionsContainer');
+
+            if (isLoggedIn === 'true') {
+                // User is logged in
+                loginModal.style.display = 'none';
+                profileCard.style.display = 'block';
+                if (optionsContainer) optionsContainer.style.display = 'block';
+            } else {
+                // User is not logged in
+                loginModal.style.display = 'flex';
+                profileCard.style.display = 'none';
+                if (optionsContainer) optionsContainer.style.display = 'none';
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Basic validation
+            if (email && password) {
+                // Set login flag in localStorage
+                localStorage.setItem('userLoggedIn', 'true');
+                localStorage.setItem('userEmail', email);
+                
+                // Update UI
+                document.getElementById('email').value = email;
+                checkLoginStatus();
+                
+                // Clear form
+                document.getElementById('loginForm').reset();
+                
+                alert('Login successful!');
+            } else {
+                alert('Please fill in all fields');
+            }
+        }
+
+        function handleLogout() {
+            // Clear login flag from localStorage
+            localStorage.setItem('userLoggedIn', 'false');
+            localStorage.removeItem('userEmail');
+            
+            // Update UI
+            checkLoginStatus();
+            
+            alert('You have been logged out');
+        }
+    </script>
+</body>
+</html>

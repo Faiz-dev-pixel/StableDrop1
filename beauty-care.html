@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty & Personal Care - StableDrop</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/category.css">
+    <link rel="stylesheet" href="css/filter-modal.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand" onclick="window.location.href='homepage.html'" style="cursor: pointer;">
+                <img src="Logo design for StableDrop.png" alt="StableDrop Logo" class="logo">
+                <h1 class="brand-name">StableDrop</h1>
+            </div>
+            <nav class="navbar-nav">
+                <button class="nav-btn buy-btn" onclick="window.location.href='homepage.html'">Home</button>
+                <button class="nav-btn buy-btn" onclick="window.location.href='buyhomepage.html'">Buy</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="category-header">
+            <h1>Beauty & Personal Care</h1>
+            <p>Premium beauty and personal care products</p>
+        </div>
+
+        <div class="products-container">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="Gaming_Desk.avif" alt="Facial Skincare Set" class="product-image">
+                </div>
+                <h2 class="product-title">Facial Skincare Set</h2>
+                <p class="product-description">Natural ingredients<br>Complete 3-step routine<br>All skin types</p>
+                <p class="product-cost"><span class="rupee-symbol">₹</span> 1,599</p>
+                <p class="product-delivery">Free Delivery Available</p>
+                <button class="buy-now-btn" onclick="window.location.href='buy.html'">Buy Now</button>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="Gaming_Desk.avif" alt="Hair Care Kit" class="product-image">
+                </div>
+                <h2 class="product-title">Premium Hair Care Kit</h2>
+                <p class="product-description">Shampoo & conditioner duo<br>Damage repair formula<br>Salon quality</p>
+                <p class="product-cost"><span class="rupee-symbol">₹</span> 999</p>
+                <p class="product-delivery">Free Delivery Available</p>
+                <button class="buy-now-btn" onclick="window.location.href='buy.html'">Buy Now</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/shared.js"></script>
+    <script src="js/categoryFilters.js"></script>
+</body>
+</html>

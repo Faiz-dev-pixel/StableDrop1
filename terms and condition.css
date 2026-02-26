@@ -1,0 +1,505 @@
+/* ========================================
+   TERMS & CONDITIONS PAGE STYLING
+   ======================================== */
+
+:root {
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+    --success-color: #10b981;
+    --light-bg: #f9fafb;
+    --border-color: #e5e7eb;
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --shadow-sm: 0 2px 8px rgba(102, 126, 234, 0.08);
+    --shadow-md: 0 4px 12px rgba(102, 126, 234, 0.15);
+    --shadow-lg: 0 8px 24px rgba(102, 126, 234, 0.25);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f7fa;
+    color: var(--text-primary);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Main Container */
+.terms-main {
+    flex: 1;
+    width: 100%;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+#mainVideo {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    margin: 40px auto 30px;
+    display: block;
+}
+
+hr {
+    width: 100%;
+    max-width: 900px;
+    margin: 30px auto;
+    border: none;
+    border-top: 1px solid var(--border-color);
+}
+
+h1 {
+    margin: 30px auto 15px;
+    color: var(--text-primary);
+    font-size: 2.5rem;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    max-width: 900px;
+    padding: 0 20px;
+}
+
+h1 i {
+    font-style: italic;
+}
+
+p, ul, h2, h3, h4 {
+    max-width: 900px;
+    margin: 15px auto;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    padding: 0 20px;
+}
+
+h2 {
+    color: var(--text-primary);
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 30px auto 15px;
+}
+
+h3 {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 25px auto 12px;
+}
+
+h4 {
+    color: var(--text-primary);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 20px auto 10px;
+}
+
+ul {
+    list-style-position: inside;
+    margin-left: 20px;
+}
+
+li {
+    margin: 10px 0;
+    color: var(--text-secondary);
+}
+
+/* ========================================
+   AGREEMENT SECTION STYLES
+   ======================================== */
+
+.agreement-section {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 50px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.agreement-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary-gradient);
+}
+
+.agreement-section h3 {
+    color: var(--text-primary);
+    font-size: 1.6rem;
+    margin: 0 0 10px 0;
+    text-align: center;
+    font-weight: 700;
+}
+
+.agreement-intro {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+}
+
+.checkbox-container {
+    margin: 20px 0;
+    text-align: left;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    user-select: none;
+    transition: var(--transition);
+    padding: 12px;
+    border-radius: 6px;
+    margin: 0 -12px;
+}
+
+.checkbox-label:hover {
+    background-color: rgba(102, 126, 234, 0.05);
+    transform: translateX(5px);
+}
+
+.agreement-checkbox {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    margin-right: 12px;
+    margin-top: 2px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+    border-radius: 4px;
+}
+
+.checkbox-label a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    margin: 0 2px;
+    transition: var(--transition);
+}
+
+.checkbox-label a:hover {
+    text-decoration: underline;
+    color: var(--secondary-color);
+}
+
+.continue-btn {
+    width: 100%;
+    padding: 14px 30px;
+    margin-top: 25px;
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.25);
+}
+
+.continue-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.continue-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.continue-btn:disabled {
+    background: var(--border-color);
+    color: var(--text-muted);
+    cursor: not-allowed;
+    opacity: 0.6;
+    box-shadow: none;
+}
+
+/* ========================================
+   MODAL STYLES
+   ======================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 40px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    animation: slideDown 0.3s ease;
+    border: 1px solid var(--border-color);
+    position: relative;
+}
+
+.modal-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary-gradient);
+    border-radius: 12px 12px 0 0;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-content h2 {
+    color: var(--text-primary);
+    margin: 0 0 25px 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.modal-body {
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.modal-body h4 {
+    color: var(--primary-color);
+    margin: 25px 0 12px 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.modal-body p {
+    margin-bottom: 15px;
+    text-align: justify;
+    color: var(--text-secondary);
+}
+
+.modal-body ul {
+    margin-left: 0;
+    padding-left: 20px;
+}
+
+.modal-body li {
+    margin: 8px 0;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition);
+    line-height: 1;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+}
+
+.close:hover {
+    color: var(--primary-color);
+    background-color: var(--light-bg);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.8rem;
+        margin: 25px auto 12px;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    p, ul, h2, h3, h4 {
+        padding: 0 15px;
+    }
+
+    #mainVideo {
+        border-radius: 10px;
+    }
+
+    .agreement-section {
+        margin: 40px auto;
+        padding: 35px 25px;
+    }
+
+    .agreement-section h3 {
+        font-size: 1.4rem;
+    }
+
+    .checkbox-label {
+        font-size: 0.9rem;
+        padding: 10px;
+    }
+
+    .continue-btn {
+        padding: 12px 25px;
+        font-size: 0.95rem;
+    }
+
+    .modal-content {
+        width: 95%;
+        margin: 20% auto;
+        padding: 30px;
+    }
+
+    .modal-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .close {
+        right: 15px;
+        top: 12px;
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.4rem;
+        margin: 20px auto 10px;
+    }
+
+    h2 {
+        font-size: 1.1rem;
+    }
+
+    h3 {
+        font-size: 1rem;
+    }
+
+    p, ul, h2, h3, h4 {
+        padding: 0 12px;
+        margin: 12px auto;
+    }
+
+    .agreement-section {
+        margin: 30px auto;
+        padding: 25px 20px;
+    }
+
+    .agreement-section h3 {
+        font-size: 1.2rem;
+    }
+
+    .agreement-intro {
+        font-size: 0.85rem;
+        margin-bottom: 20px;
+    }
+
+    .checkbox-container {
+        margin: 15px 0;
+    }
+
+    .checkbox-label {
+        font-size: 0.85rem;
+        padding: 8px;
+        margin: 0 -8px;
+    }
+
+    .agreement-checkbox {
+        width: 18px;
+        height: 18px;
+        min-width: 18px;
+    }
+
+    .continue-btn {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+        margin-top: 20px;
+    }
+
+    .modal-content {
+        width: 95%;
+        margin: 30% auto;
+        padding: 25px 20px;
+    }
+
+    .modal-content h2 {
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+    }
+
+    .modal-body h4 {
+        font-size: 1rem;
+        margin: 20px 0 10px 0;
+    }
+
+    .close {
+        right: 10px;
+        top: 10px;
+        font-size: 1.4rem;
+        width: 35px;
+        height: 35px;
+    }
+}

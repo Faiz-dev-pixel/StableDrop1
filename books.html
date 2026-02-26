@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books - StableDrop</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/category.css">
+    <link rel="stylesheet" href="css/filter-modal.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand" onclick="window.location.href='homepage.html'" style="cursor: pointer;">
+                <img src="Logo design for StableDrop.png" alt="StableDrop Logo" class="logo">
+                <h1 class="brand-name">StableDrop</h1>
+            </div>
+            <nav class="navbar-nav">
+                <button class="nav-btn buy-btn" onclick="window.location.href='homepage.html'">Home</button>
+                <button class="nav-btn buy-btn" onclick="window.location.href='buyhomepage.html'">Buy</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="category-header">
+            <h1>Books</h1>
+            <p>Expand your knowledge with our curated collection</p>
+        </div>
+
+        <div class="products-container">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="Gaming_Desk.avif" alt="The Midnight Library" class="product-image">
+                </div>
+                <h2 class="product-title">The Midnight Library</h2>
+                <p class="product-description">Bestselling fiction novel<br>Hardcover edition<br>Pages: 288</p>
+                <p class="product-cost"><span class="rupee-symbol">₹</span> 649</p>
+                <p class="product-delivery">Free Delivery Available</p>
+                <button class="buy-now-btn" onclick="window.location.href='buy.html'">Buy Now</button>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="Gaming_Desk.avif" alt="Atomic Habits" class="product-image">
+                </div>
+                <h2 class="product-title">Atomic Habits</h2>
+                <p class="product-description">Self-improvement bestseller<br>Paperback edition<br>Pages: 320</p>
+                <p class="product-cost"><span class="rupee-symbol">₹</span> 549</p>
+                <p class="product-delivery">Free Delivery Available</p>
+                <button class="buy-now-btn" onclick="window.location.href='buy.html'">Buy Now</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/shared.js"></script>
+    <script src="js/categoryFilters.js"></script>
+</body>
+</html>

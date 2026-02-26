@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StableDrop - Buy and Sell with Stablecoins</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/homepage.css">
+</head>
+<header class="navbar">
+    <div class="navbar-container">
+        <!-- Logo and Brand -->
+        <div class="navbar-brand">
+            <img src="Logo design for StableDrop.png" alt="StableDrop Logo" class="logo">
+            <h1 class="brand-name">StableDrop</h1>
+        </div>
+        
+        <!-- Navigation Buttons -->
+        <nav class="navbar-nav">
+            <button class="nav-btn buy-btn" onclick="window.location.href='homepage.html'">home</button>
+            <button class="nav-btn sell-btn" onclick="window.location.href='buyhomepage.html'">buy</button>
+            <button class="nav-btn profile-btn" onclick="window.location.href='profile.html'">Profile</button>
+        </nav>
+    </div>
+</header>
+<body>
+    <main class="main-content">
+        <div id="messageContainer"></div>
+    </main>
+    <script>
+        function checkLoginStatus() {
+            // Check if user is logged in (stored in localStorage)
+            const isLoggedIn = localStorage.getItem('userLoggedIn');
+            const messageContainer = document.getElementById('messageContainer');
+            
+            if (isLoggedIn === 'true') {
+                messageContainer.innerHTML = '<h1 class="section-heading">Congratulations! Now you can set up your<br> e-commerce store</h1><button class="ok-btn" onclick="window.location.href=\'seller-info.html\'">OK</button>';
+            } else {
+                messageContainer.innerHTML = '<h1 class="section-heading">You have to sign in first</h1>';
+            }
+        }
+        
+        // Check login status when page loads
+        window.addEventListener('DOMContentLoaded', checkLoginStatus);
+        checkLoginStatus();
+    </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test CategoryFilters Load</title>
+</head>
+<body>
+    <h1>Testing categoryFilters.js Load</h1>
+    <div id="status"></div>
+
+    <script>
+        const status = document.getElementById('status');
+        
+        try {
+            status.innerHTML += 'Loading categoryFilters.js...<br>';
+        } catch(e) {
+            status.innerHTML += 'Error: ' + e + '<br>';
+        }
+    </script>
+    
+    <script src="js/categoryFilters.js"></script>
+    
+    <script>
+        try {
+            status.innerHTML += 'categoryFilters.js loaded successfully!<br>';
+            status.innerHTML += 'categoryProducts keys: ' + Object.keys(categoryProducts).join(', ') + '<br>';
+            status.innerHTML += 'Electronics: ' + (categoryProducts.electronics ? categoryProducts.electronics.products.length + ' products' : 'NOT FOUND') + '<br>';
+            
+            // Test normalization
+            const normalized = normalizeCategoryName('Electronics');
+            status.innerHTML += 'Normalized "Electronics": ' + normalized + '<br>';
+            status.innerHTML += 'Normalized category has: ' + (categoryProducts[normalized]?.products?.length || 0) + ' products<br>';
+            
+        } catch(e) {
+            status.innerHTML += '<span style="color:red">ERROR: ' + e.message + '</span><br>';
+            console.error(e);
+        }
+    </script>
+</body>
+</html>
